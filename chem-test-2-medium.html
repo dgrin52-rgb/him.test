@@ -1,0 +1,440 @@
+<!-- chem-test-2-medium.html -->
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Тест 2 (средний) | Химические реакции</title>
+  <style>
+    :root{
+      --bg:hsl(249, 58%, 32%);
+      --panel: rgba(39, 30, 107, 0.88);
+      --panel2: #100a53e0;
+      --border: hsla(255, 81%, 37%, 0.22);
+      --text:#d6d1e8;
+      --muted:#a9a4c3;
+      --accent2:#a9d1ff;
+      --ok:#b8f2c9;
+      --bad:#f2b8b8;
+      --shadow: 0 14px 44px rgba(0,0,0,.35);
+      --radius: 18px;
+    }
+    *{box-sizing:border-box; margin:0; padding:0;}
+    body{
+      font-family: system-ui, -apple-system, Segoe UI, Roboto, Arial, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      min-height: 100vh;
+      padding: 24px;
+      background-image:
+        radial-gradient(circle at 20% 30%, rgba(200, 170, 255, 0.10) 0%, transparent 40%),
+        radial-gradient(circle at 80% 70%, rgba(160, 210, 255, 0.10) 0%, transparent 40%);
+    }
+    .wrap{width:min(980px,100%); margin:0 auto;}
+    .topbar{display:flex; flex-wrap:wrap; gap:10px; align-items:center; justify-content:space-between; margin-bottom: 14px;}
+    .title h1{font-size: 22px; margin-bottom: 4px;}
+    .title p{color: var(--muted); font-size: 14px;}
+    .pill{border:1px solid var(--border); background: rgba(20,19,26,.6); padding: 10px 12px; border-radius: 999px; color: var(--muted); font-size: 14px;}
+    .pill b{color: var(--accent2);}
+    .card{background: var(--panel); border: 1px solid var(--border); border-radius: var(--radius); box-shadow: var(--shadow); padding: 18px;}
+    .q{background: var(--panel2); border: 1px solid var(--border); border-radius: 14px; padding: 16px; margin-bottom: 14px;}
+    .q h3{font-size: 16px; margin-bottom: 10px; line-height:1.35;}
+    .opts{display:grid; gap:10px; margin-top: 10px;}
+    label.opt{display:flex; gap:10px; align-items:flex-start; border:1px solid var(--border); border-radius: 12px; padding: 10px 12px; background: rgba(20,19,26,.55); cursor:pointer; transition: transform .08s ease, border-color .2s ease, background .2s ease;}
+    label.opt:hover{border-color: rgba(203,185,255,.55); background: rgba(28,27,36,.85); transform: translateY(-1px);}
+    input[type="radio"]{margin-top: 2px; accent-color: #cbb9ff;}
+    .hintBox{display:none; margin-top: 10px; padding: 10px 12px; border-radius: 12px; border: 1px dashed rgba(203,185,255,.45); color: var(--muted); background: rgba(20,19,26,.55); line-height:1.4;}
+    .hintBtn{margin-top: 10px; border: 1px solid var(--border); background: rgba(20,19,26,.55); color: var(--muted); padding: 8px 10px; border-radius: 12px; cursor:pointer; font-weight: 600;}
+    .hintBtn:hover{border-color: rgba(203,185,255,.55); color: var(--text);}
+    .actions{display:flex; gap:10px; flex-wrap:wrap; justify-content:space-between; align-items:center; margin-top: 14px;}
+    .btn{border: 1px solid var(--border); background: rgba(20,19,26,.65); color: var(--text); padding: 12px 14px; border-radius: 12px; cursor:pointer; font-weight: 700; transition: transform .08s ease, border-color .2s ease, background .2s ease;}
+    .btn:hover{border-color: rgba(203,185,255,.55); background: rgba(28,27,36,.9); transform: translateY(-1px);}
+    .btn.primary{border-color: rgba(203,185,255,.55); background: rgba(203,185,255,.12);}
+    .status{display:none; padding: 10px 12px; border-radius: 12px; border: 1px solid var(--border); background: rgba(20,19,26,.65); color: var(--muted); margin-top: 12px;}
+    .status.ok{display:block; border-color: rgba(184,242,201,.35); color: var(--ok);}
+    .status.bad{display:block; border-color: rgba(242,184,184,.35); color: var(--bad);}
+    .result{display:none; margin-top: 16px; padding: 16px; border-radius: 14px; border: 1px solid var(--border); background: rgba(20,19,26,.55);}
+    .result h2{font-size: 18px; margin-bottom: 10px;}
+    .meter{height: 12px; border-radius: 999px; overflow:hidden; border: 1px solid var(--border); background: rgba(0,0,0,.25); margin: 10px 0 12px;}
+    .bar{height:100%; width:0%; background: linear-gradient(90deg, rgba(203,185,255,.85), rgba(169,209,255,.85)); transition: width .6s ease;}
+    .kv{display:grid; grid-template-columns: 1fr 1fr; gap:10px; margin-top: 10px;}
+    .kv div{border:1px solid var(--border); background: rgba(28,27,36,.6); border-radius: 12px; padding: 10px 12px; color: var(--muted);}
+    .kv b{color: var(--text);}
+    ul{margin-top: 10px; padding-left: 18px; color: var(--muted); line-height:1.6;}
+    .good{color: var(--ok)!important;}
+    .badc{color: var(--bad)!important;}
+    .footerRow{display:flex; gap:10px; flex-wrap:wrap; margin-top:12px;}
+    a.link{color: var(--accent2); text-decoration:none; font-weight:700;}
+    a.link:hover{text-decoration:underline;}
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <div class="topbar">
+      <div class="title">
+        <h1>Тест 2 (средний): химические реакции</h1>
+        <p>20 вопросов. После завершения появятся баллы и оценка.</p>
+      </div>
+      <div class="pill">Ученик: <b id="userName">—</b></div>
+    </div>
+
+    <div class="card">
+      <form id="quizForm">
+
+        <div class="q">
+          <h3>1) 4Fe + 3O₂ → 2Fe₂O₃. По составу веществ это реакция...</h3>
+          <div class="opts">
+            <label class="opt"><input type="radio" name="q1" value="A"> A) соединения</label>
+            <label class="opt"><input type="radio" name="q1" value="B"> B) разложения</label>
+            <label class="opt"><input type="radio" name="q1" value="C"> C) обмена</label>
+            <label class="opt"><input type="radio" name="q1" value="D"> D) замещения</label>
+          </div>
+          <div class="hintBox">Два вещества дают одно соединение.</div><button type="button" class="hintBtn">Показать подсказку</button>
+        </div>
+
+        <div class="q">
+          <h3>2) NaCl(р-р) + AgNO₃(р-р) → AgCl↓ + NaNO₃(р-р). Эта реакция необратима, потому что...</h3>
+          <div class="opts">
+            <label class="opt"><input type="radio" name="q2" value="A"> A) образуется газ</label>
+            <label class="opt"><input type="radio" name="q2" value="B"> B) образуется осадок</label>
+            <label class="opt"><input type="radio" name="q2" value="C"> C) повышается давление</label>
+            <label class="opt"><input type="radio" name="q2" value="D"> D) реакция эндотермическая</label>
+          </div>
+          <div class="hintBox">AgCl выпадает в осадок (↓).</div><button type="button" class="hintBtn">Показать подсказку</button>
+        </div>
+
+        <div class="q">
+          <h3>3) В реакции Zn + 2HCl → ZnCl₂ + H₂ Zn является...</h3>
+          <div class="opts">
+            <label class="opt"><input type="radio" name="q3" value="A"> A) окислителем</label>
+            <label class="opt"><input type="radio" name="q3" value="B"> B) восстановителем</label>
+            <label class="opt"><input type="radio" name="q3" value="C"> C) катализатором</label>
+            <label class="opt"><input type="radio" name="q3" value="D"> D) осадком</label>
+          </div>
+          <div class="hintBox">Zn отдаёт электроны (0 → +2).</div><button type="button" class="hintBtn">Показать подсказку</button>
+        </div>
+
+        <div class="q">
+          <h3>4) Какая запись соответствует скорости по продукту (знак)?</h3>
+          <div class="opts">
+            <label class="opt"><input type="radio" name="q4" value="A"> A) v = −Δc(продукта)/Δt</label>
+            <label class="opt"><input type="radio" name="q4" value="B"> B) v = +Δc(продукта)/Δt</label>
+            <label class="opt"><input type="radio" name="q4" value="C"> C) v = Δt/Δc</label>
+            <label class="opt"><input type="radio" name="q4" value="D"> D) v = Δn·V</label>
+          </div>
+          <div class="hintBox">Концентрация продуктов растёт, знак “+”.</div><button type="button" class="hintBtn">Показать подсказку</button>
+        </div>
+
+        <div class="q">
+          <h3>5) Если коэффициенты в уравнении не равны 1, скорости по разным веществам...</h3>
+          <div class="opts">
+            <label class="opt"><input type="radio" name="q5" value="A"> A) всегда одинаковы</label>
+            <label class="opt"><input type="radio" name="q5" value="B"> B) могут различаться</label>
+            <label class="opt"><input type="radio" name="q5" value="C"> C) равны нулю</label>
+            <label class="opt"><input type="radio" name="q5" value="D"> D) зависят только от цвета</label>
+          </div>
+          <div class="hintBox">Из-за стехиометрии Δc разное для разных участников.</div><button type="button" class="hintBtn">Показать подсказку</button>
+        </div>
+
+        <div class="q">
+          <h3>6) Правило Вант-Гоффа: при повышении температуры на каждые 10 °C скорость...</h3>
+          <div class="opts">
+            <label class="opt"><input type="radio" name="q6" value="A"> A) уменьшается в 2 раза</label>
+            <label class="opt"><input type="radio" name="q6" value="B"> B) увеличивается в 2–4 раза</label>
+            <label class="opt"><input type="radio" name="q6" value="C"> C) не меняется</label>
+            <label class="opt"><input type="radio" name="q6" value="D"> D) увеличивается в 10 раз</label>
+          </div>
+          <div class="hintBox">Обычно γ = 2…4.</div><button type="button" class="hintBtn">Показать подсказку</button>
+        </div>
+
+        <div class="q">
+          <h3>7) Что НЕ относится к факторам скорости реакции?</h3>
+          <div class="opts">
+            <label class="opt"><input type="radio" name="q7" value="A"> A) концентрация</label>
+            <label class="opt"><input type="radio" name="q7" value="B"> B) температура</label>
+            <label class="opt"><input type="radio" name="q7" value="C"> C) катализатор</label>
+            <label class="opt"><input type="radio" name="q7" value="D"> D) цвет раствора</label>
+          </div>
+          <div class="hintBox">Цвет сам по себе скорость не задаёт.</div><button type="button" class="hintBtn">Показать подсказку</button>
+        </div>
+
+        <div class="q">
+          <h3>8) Катализатор в равновесной реакции...</h3>
+          <div class="opts">
+            <label class="opt"><input type="radio" name="q8" value="A"> A) смещает равновесие вправо</label>
+            <label class="opt"><input type="radio" name="q8" value="B"> B) смещает равновесие влево</label>
+            <label class="opt"><input type="radio" name="q8" value="C"> C) не меняет положение равновесия</label>
+            <label class="opt"><input type="radio" name="q8" value="D"> D) всегда уменьшает выход продукта</label>
+          </div>
+          <div class="hintBox">Ускоряет прямую и обратную одинаково.</div><button type="button" class="hintBtn">Показать подсказку</button>
+        </div>
+
+        <div class="q">
+          <h3>9) H₂ + I₂ ⇄ 2HI. Равновесие наступает, когда...</h3>
+          <div class="opts">
+            <label class="opt"><input type="radio" name="q9" value="A"> A) концентрации равны нулю</label>
+            <label class="opt"><input type="radio" name="q9" value="B"> B) скорости прямой и обратной реакций равны</label>
+            <label class="opt"><input type="radio" name="q9" value="C"> C) всё “останавливается”</label>
+            <label class="opt"><input type="radio" name="q9" value="D"> D) исчезает катализатор</label>
+          </div>
+          <div class="hintBox">Равновесие динамическое.</div><button type="button" class="hintBtn">Показать подсказку</button>
+        </div>
+
+        <div class="q">
+          <h3>10) В реакции N₂ + 3H₂ ⇄ 2NH₃ увеличение давления сместит равновесие...</h3>
+          <div class="opts">
+            <label class="opt"><input type="radio" name="q10" value="A"> A) влево</label>
+            <label class="opt"><input type="radio" name="q10" value="B"> B) вправо</label>
+            <label class="opt"><input type="radio" name="q10" value="C"> C) не повлияет</label>
+            <label class="opt"><input type="radio" name="q10" value="D"> D) зависит от катализатора</label>
+          </div>
+          <div class="hintBox">Слева 4 моль газа, справа 2.</div><button type="button" class="hintBtn">Показать подсказку</button>
+        </div>
+
+        <div class="q">
+          <h3>11) Для реакции 2SO₂ + O₂ ⇄ 2SO₃ + Q охлаждение приведёт к смещению...</h3>
+          <div class="opts">
+            <label class="opt"><input type="radio" name="q11" value="A"> A) влево</label>
+            <label class="opt"><input type="radio" name="q11" value="B"> B) вправо</label>
+            <label class="opt"><input type="radio" name="q11" value="C"> C) не изменится</label>
+            <label class="opt"><input type="radio" name="q11" value="D"> D) только при наличии осадка</label>
+          </div>
+          <div class="hintBox">Прямая реакция экзотермическая (Q справа) → охлаждение “любит” вправо.</div><button type="button" class="hintBtn">Показать подсказку</button>
+        </div>
+
+        <div class="q">
+          <h3>12) Если увеличить концентрацию продукта в реакции aA + bB ⇄ cC + dD, равновесие сместится...</h3>
+          <div class="opts">
+            <label class="opt"><input type="radio" name="q12" value="A"> A) вправо</label>
+            <label class="opt"><input type="radio" name="q12" value="B"> B) влево</label>
+            <label class="opt"><input type="radio" name="q12" value="C"> C) не изменится</label>
+            <label class="opt"><input type="radio" name="q12" value="D"> D) зависит от цвета</label>
+          </div>
+          <div class="hintBox">Добавили продукт → система “убирает” его (влево).</div><button type="button" class="hintBtn">Показать подсказку</button>
+        </div>
+
+        <div class="q">
+          <h3>13) 2H₂O₂ → 2H₂O + O₂. Добавили примесь MnO₂. Что изменится?</h3>
+          <div class="opts">
+            <label class="opt"><input type="radio" name="q13" value="A"> A) реакция остановится</label>
+            <label class="opt"><input type="radio" name="q13" value="B"> B) увеличится скорость реакции</label>
+            <label class="opt"><input type="radio" name="q13" value="C"> C) изменится состав продуктов</label>
+            <label class="opt"><input type="radio" name="q13" value="D"> D) уменьшится количество O₂</label>
+          </div>
+          <div class="hintBox">Катализатор ускоряет, продукты те же.</div><button type="button" class="hintBtn">Показать подсказку</button>
+        </div>
+
+        <div class="q">
+          <h3>14) В гетерогенной реакции измельчение твёрдого реагента обычно...</h3>
+          <div class="opts">
+            <label class="opt"><input type="radio" name="q14" value="A"> A) уменьшает скорость</label>
+            <label class="opt"><input type="radio" name="q14" value="B"> B) увеличивает скорость</label>
+            <label class="opt"><input type="radio" name="q14" value="C"> C) не влияет</label>
+            <label class="opt"><input type="radio" name="q14" value="D"> D) превращает реакцию в эндотермическую</label>
+          </div>
+          <div class="hintBox">Площадь поверхности ↑ → скорость ↑.</div><button type="button" class="hintBtn">Показать подсказку</button>
+        </div>
+
+        <div class="q">
+          <h3>15) Единицы скорости реакции в школьной записи чаще всего:</h3>
+          <div class="opts">
+            <label class="opt"><input type="radio" name="q15" value="A"> A) кДж/моль</label>
+            <label class="opt"><input type="radio" name="q15" value="B"> B) моль/(дм³·с)</label>
+            <label class="opt"><input type="radio" name="q15" value="C"> C) дм³/моль</label>
+            <label class="opt"><input type="radio" name="q15" value="D"> D) г/см³</label>
+          </div>
+          <div class="hintBox">Концентрация за время.</div><button type="button" class="hintBtn">Показать подсказку</button>
+        </div>
+
+        <div class="q">
+          <h3>16) Тепловой эффект Q = Q₁ + Q₂. Q₁ обычно связан с...</h3>
+          <div class="opts">
+            <label class="opt"><input type="radio" name="q16" value="A"> A) образованием связей (выделение)</label>
+            <label class="opt"><input type="radio" name="q16" value="B"> B) разрывом связей (поглощение)</label>
+            <label class="opt"><input type="radio" name="q16" value="C"> C) диффузией</label>
+            <label class="opt"><input type="radio" name="q16" value="D"> D) выпадением осадка</label>
+          </div>
+          <div class="hintBox">Разрыв связей требует энергии.</div><button type="button" class="hintBtn">Показать подсказку</button>
+        </div>
+
+        <div class="q">
+          <h3>17) Для реакции 2CO + O₂ → 2CO₂, если концентрация O₂ уменьшилась, скорость по O₂ записывают как...</h3>
+          <div class="opts">
+            <label class="opt"><input type="radio" name="q17" value="A"> A) v = +Δc(O₂)/Δt</label>
+            <label class="opt"><input type="radio" name="q17" value="B"> B) v = −Δc(O₂)/Δt</label>
+            <label class="opt"><input type="radio" name="q17" value="C"> C) v = Δt/Δc(O₂)</label>
+            <label class="opt"><input type="radio" name="q17" value="D"> D) v = Δn·V</label>
+          </div>
+          <div class="hintBox">По реагентам ставят “−”.</div><button type="button" class="hintBtn">Показать подсказку</button>
+        </div>
+
+        <div class="q">
+          <h3>18) В системе C(тв) + CO₂(г) ⇄ 2CO(г) − Q повышение температуры сместит равновесие...</h3>
+          <div class="opts">
+            <label class="opt"><input type="radio" name="q18" value="A"> A) влево</label>
+            <label class="opt"><input type="radio" name="q18" value="B"> B) вправо</label>
+            <label class="opt"><input type="radio" name="q18" value="C"> C) не изменится</label>
+            <label class="opt"><input type="radio" name="q18" value="D"> D) только при катализаторе</label>
+          </div>
+          <div class="hintBox">Q “со знаком минус” справа → прямая эндотермическая → нагрев “любит” вправо.</div><button type="button" class="hintBtn">Показать подсказку</button>
+        </div>
+
+        <div class="q">
+          <h3>19) Скорость реакции определяется природой реагентов. Это значит, что...</h3>
+          <div class="opts">
+            <label class="opt"><input type="radio" name="q19" value="A"> A) любые реагенты реагируют одинаково быстро</label>
+            <label class="opt"><input type="radio" name="q19" value="B"> B) разным веществам свойственна разная реакционная способность</label>
+            <label class="opt"><input type="radio" name="q19" value="C"> C) скорость зависит только от объёма</label>
+            <label class="opt"><input type="radio" name="q19" value="D"> D) скорость зависит только от давления</label>
+          </div>
+          <div class="hintBox">Mg с кислотой быстрее, чем Fe (пример в тексте).</div><button type="button" class="hintBtn">Показать подсказку</button>
+        </div>
+
+        <div class="q">
+          <h3>20) Почему не каждое столкновение частиц приводит к реакции?</h3>
+          <div class="opts">
+            <label class="opt"><input type="radio" name="q20" value="A"> A) потому что всегда мешает осадок</label>
+            <label class="opt"><input type="radio" name="q20" value="B"> B) потому что частицы должны иметь достаточную энергию (Ea) и правильные условия</label>
+            <label class="opt"><input type="radio" name="q20" value="C"> C) потому что давление всегда нулевое</label>
+            <label class="opt"><input type="radio" name="q20" value="D"> D) потому что катализатор всегда блокирует реакцию</label>
+          </div>
+          <div class="hintBox">Нужна энергия активации.</div><button type="button" class="hintBtn">Показать подсказку</button>
+        </div>
+
+        <div class="actions">
+          <a class="link" href="index.html">← к выбору сложности</a>
+          <button type="button" class="btn primary" id="submitBtn">Завершить тест</button>
+        </div>
+
+        <div class="status" id="status"></div>
+
+        <div class="result" id="result">
+          <h2>Результат</h2>
+          <div class="meter"><div class="bar" id="bar"></div></div>
+
+          <div class="kv">
+            <div><b id="pointsLine">Баллы: —</b><br><span>по системе баллов</span></div>
+            <div><b id="gradeLine">Оценка: —</b><br><span>по системе оценки</span></div>
+          </div>
+
+          <ul id="breakdown"></ul>
+
+          <div class="footerRow">
+            <button type="button" class="btn" id="retryBtn">Пройти ещё раз</button>
+          </div>
+        </div>
+
+      </form>
+    </div>
+  </div>
+
+  <script>
+    const correctAnswers = {
+      q1:"A", q2:"B", q3:"B", q4:"B", q5:"B",
+      q6:"B", q7:"D", q8:"C", q9:"B", q10:"B",
+      q11:"B", q12:"B", q13:"B", q14:"B", q15:"B",
+      q16:"B", q17:"B", q18:"B", q19:"B", q20:"B"
+    };
+
+    const POINTS_PER = 0.5;
+    const MAX_POINTS = 10.0;
+    function calcGrade(correct){ return Math.min(10, 1 + correct * 0.5); }
+
+    const userNameEl = document.getElementById('userName');
+    const submitBtn = document.getElementById('submitBtn');
+    const statusEl = document.getElementById('status');
+    const resultEl = document.getElementById('result');
+    const barEl = document.getElementById('bar');
+    const pointsLine = document.getElementById('pointsLine');
+    const gradeLine = document.getElementById('gradeLine');
+    const breakdownEl = document.getElementById('breakdown');
+    const retryBtn = document.getElementById('retryBtn');
+
+    const user = (localStorage.getItem('chem_user') || '').trim();
+    userNameEl.textContent = user || '—';
+
+    document.querySelectorAll('.hintBtn').forEach(btn=>{
+      btn.addEventListener('click', ()=>{
+        const box = btn.previousElementSibling;
+        if(!box || !box.classList.contains('hintBox')) return;
+        const show = box.style.display !== 'block';
+        box.style.display = show ? 'block' : 'none';
+        btn.textContent = show ? 'Скрыть подсказку' : 'Показать подсказку';
+      });
+    });
+
+    function setStatus(msg, type){
+      statusEl.textContent = msg;
+      statusEl.className = 'status ' + (type || '');
+      statusEl.style.display = 'block';
+      setTimeout(()=>{ statusEl.style.display='none'; }, 3500);
+    }
+
+    function getAnswer(q){
+      const picked = document.querySelector(`input[name="${q}"]:checked`);
+      return picked ? picked.value : null;
+    }
+
+    function countUnanswered(){
+      let u = 0;
+      for(let i=1;i<=20;i++){
+        if(!getAnswer(`q${i}`)) u++;
+      }
+      return u;
+    }
+
+    function calcResult(){
+      let correct = 0;
+      const details = [];
+      for(let i=1;i<=20;i++){
+        const q = `q${i}`;
+        const a = getAnswer(q);
+        const ok = a === correctAnswers[q];
+        if(ok) correct++;
+        details.push({i, ok});
+      }
+      const points = +(correct * POINTS_PER).toFixed(1);
+      const grade = +(calcGrade(correct).toFixed(2));
+      const percent = Math.round((points / MAX_POINTS) * 100);
+      return {correct, points, grade, percent, details};
+    }
+
+    function showResult(res){
+      resultEl.style.display = 'block';
+      barEl.style.width = `${res.percent}%`;
+      pointsLine.textContent = `Баллы: ${res.points.toFixed(1)}/${MAX_POINTS.toFixed(1)}`;
+      gradeLine.textContent = `Оценка: ${res.grade.toFixed(2)}/10.00`;
+
+      breakdownEl.innerHTML = '';
+      res.details.forEach(d=>{
+        const li = document.createElement('li');
+        li.className = d.ok ? 'good' : 'badc';
+        li.textContent = `${d.ok ? '✓' : '✗'} Вопрос ${d.i}`;
+        breakdownEl.appendChild(li);
+      });
+
+      resultEl.scrollIntoView({behavior:'smooth'});
+    }
+
+    submitBtn.addEventListener('click', ()=>{
+      const missing = countUnanswered();
+      if(missing > 0){
+        const ok = confirm(`Не отвечено: ${missing}. Завершить тест всё равно?`);
+        if(!ok) return;
+      }
+      const res = calcResult();
+      showResult(res);
+      setStatus('Результат посчитан.', 'ok');
+    });
+
+    retryBtn.addEventListener('click', ()=>{
+      document.querySelectorAll('input[type="radio"]').forEach(r=>r.checked=false);
+      document.querySelectorAll('.hintBox').forEach(h=>h.style.display='none');
+      document.querySelectorAll('.hintBtn').forEach(b=>b.textContent='Показать подсказку');
+      resultEl.style.display='none';
+      barEl.style.width='0%';
+      window.scrollTo({top:0, behavior:'smooth'});
+    });
+  </script>
+</body>
+</html>

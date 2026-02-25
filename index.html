@@ -1,0 +1,220 @@
+<!-- index.html -->
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Тесты по химии: химические реакции</title>
+  <style>
+    :root{
+      --bg:lab(16.65% 40.66 -36.91 / 0.795);
+      --panel: hsla(247, 78%, 41%, 0.5);
+      --panel2: hsla(245, 33%, 36%, 0.88);
+      --border: rgba(210,200,240,.22);
+      --text:#d6d1e8;
+      --muted:#a9a4c3;
+      --accent:#cbb9ff;
+      --accent2:#a9d1ff;
+      --ok:#b8f2c9;
+      --bad:#f2b8b8;
+      --shadow: 0 14px 44px rgba(0,0,0,.35);
+      --radius: 18px;
+    }
+    *{box-sizing:border-box; margin:0; padding:0;}
+    body{
+      font-family: system-ui, -apple-system, Segoe UI, Roboto, Arial, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      min-height: 100vh;
+      display:flex;
+      align-items:center;
+      justify-content:center;
+      padding: 24px;
+      background-image:
+        radial-gradient(circle at 20% 30%, #5709e71a 0%, transparent 40%),
+        radial-gradient(circle at 80% 70%, #1793ffea 0%, transparent 40%);
+    }
+    .wrap{
+      width: min(920px, 100%);
+      background: var(--panel);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      box-shadow: var(--shadow);
+      padding: 28px;
+    }
+    h1{
+      font-size: 26px;
+      font-weight: 700;
+      letter-spacing:.2px;
+      margin-bottom: 10px;
+    }
+    p{color: var(--muted); line-height:1.5;}
+    .card{
+      margin-top: 18px;
+      background: var(--panel2);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 18px;
+    }
+    label{display:block; margin-bottom:10px; color: var(--muted);}
+    input{
+      width:100%;
+      padding: 12px 14px;
+      border-radius: 12px;
+      border: 1px solid var(--border);
+      background: rgba(20,19,26,.7);
+      color: var(--text);
+      outline:none;
+    }
+    input:focus{border-color: rgba(203,185,255,.55);}
+    .row{
+      display:flex;
+      gap: 12px;
+      flex-wrap: wrap;
+      margin-top: 14px;
+    }
+    .btn{
+      appearance:none;
+      border: 1px solid var(--border);
+      background: rgba(20,19,26,.7);
+      color: var(--text);
+      padding: 12px 14px;
+      border-radius: 12px;
+      cursor:pointer;
+      transition: transform .08s ease, border-color .2s ease, background .2s ease;
+      font-weight: 600;
+    }
+    .btn:hover{
+      border-color: rgba(203,185,255,.55);
+      background: rgba(28,27,36,.9);
+      transform: translateY(-1px);
+    }
+    .btn.primary{
+      border-color: rgba(203,185,255,.55);
+      background: rgba(203,185,255,.12);
+    }
+    .muted{
+      color: var(--muted);
+      font-size: 14px;
+      margin-top: 10px;
+    }
+    .who{
+      margin-top: 10px;
+      color: var(--muted);
+      font-size: 14px;
+    }
+    .who span{
+      color: var(--accent2);
+      font-weight: 700;
+    }
+    .status{
+      margin-top: 10px;
+      padding: 10px 12px;
+      border-radius: 12px;
+      border: 1px solid var(--border);
+      background: rgba(20,19,26,.65);
+      color: var(--muted);
+      display:none;
+    }
+    .status.ok{display:block; border-color: #2e0cf159; color: var(--ok);}
+    .status.bad{display:block; border-color: rgba(148, 8, 212, 0.856); color: var(--bad);}
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <h1>Тесты по химии: химические реакции</h1>
+    <p>Вход по нику, затем выбери сложность. Результат считается на странице теста.</p>
+
+    <div class="card" id="authCard">
+      <label for="nickname">Ник / имя ученика</label>
+      <input id="nickname" maxlength="40" placeholder="например: Даша_11А" />
+      <div class="row">
+        <button class="btn primary" id="saveName">Войти</button>
+        <button class="btn" id="clearName" type="button">Сбросить</button>
+      </div>
+      <div class="status" id="status"></div>
+      <div class="who" id="whoLine" style="display:none;">В системе: <span id="whoName"></span></div>
+    </div>
+
+    <div class="card" id="chooseCard" style="display:none;">
+      <p><b>Выбор сложности:</b></p>
+      <div class="row">
+        <button class="btn" id="goEasy" type="button">Тест 1 (лёгкий)</button>
+        <button class="btn" id="goMed" type="button">Тест 2 (средний)</button>
+        <button class="btn" id="goHard" type="button">Тест 3 (сложный)</button>
+      </div>
+      <div class="muted">Файлы: <code>chem-test-1-easy.html</code>, <code>chem-test-2-medium.html</code>, <code>chem-test-3-hard.html</code></div>
+    </div>
+  </div>
+
+  <script>
+    const nicknameInput = document.getElementById('nickname');
+    const saveBtn = document.getElementById('saveName');
+    const clearBtn = document.getElementById('clearName');
+    const statusEl = document.getElementById('status');
+    const chooseCard = document.getElementById('chooseCard');
+    const whoLine = document.getElementById('whoLine');
+    const whoName = document.getElementById('whoName');
+
+    const goEasy = document.getElementById('goEasy');
+    const goMed = document.getElementById('goMed');
+    const goHard = document.getElementById('goHard');
+
+    function setStatus(msg, type){
+      statusEl.textContent = msg;
+      statusEl.className = 'status ' + (type || '');
+      statusEl.style.display = 'block';
+      setTimeout(()=>{ statusEl.style.display='none'; }, 3500);
+    }
+
+    function applyNameUI(name){
+      if(name){
+        whoLine.style.display = 'block';
+        whoName.textContent = name;
+        chooseCard.style.display = 'block';
+      } else {
+        whoLine.style.display = 'none';
+        chooseCard.style.display = 'none';
+      }
+    }
+
+    const saved = localStorage.getItem('chem_user') || '';
+    if(saved){
+      nicknameInput.value = saved;
+      applyNameUI(saved);
+    }
+
+    saveBtn.addEventListener('click', (e)=>{
+      e.preventDefault();
+      const name = nicknameInput.value.trim();
+      if(!name){
+        setStatus('Введите ник.', 'bad');
+        return;
+      }
+      localStorage.setItem('chem_user', name);
+      applyNameUI(name);
+      setStatus('Готово. Можно выбирать тест.', 'ok');
+    });
+
+    clearBtn.addEventListener('click', ()=>{
+      localStorage.removeItem('chem_user');
+      nicknameInput.value = '';
+      applyNameUI('');
+      setStatus('Ник сброшен.', 'ok');
+    });
+
+    function ensureNameThenGo(file){
+      const name = (localStorage.getItem('chem_user') || '').trim();
+      if(!name){
+        setStatus('Сначала введи ник.', 'bad');
+        return;
+      }
+      window.location.href = file;
+    }
+
+    goEasy.addEventListener('click', ()=>ensureNameThenGo('chem-test-1-easy.html'));
+    goMed.addEventListener('click', ()=>ensureNameThenGo('chem-test-2-medium.html'));
+    goHard.addEventListener('click', ()=>ensureNameThenGo('chem-test-3-hard.html'));
+  </script>
+</body>
+</html>

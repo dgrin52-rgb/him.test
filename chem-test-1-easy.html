@@ -1,0 +1,590 @@
+<!-- chem-test-1-easy.html -->
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Тест 1 (лёгкий) | Химические реакции</title>
+  <style>
+    :root{
+       --bg:hsl(249, 58%, 32%);
+      --panel: rgba(39, 30, 107, 0.88);
+      --panel2: #100a53e0;
+      --border: hsla(255, 81%, 37%, 0.22);
+      --text:#d6d1e8;
+      --muted:#a9a4c3;
+      --accent:#cbb9ff;
+      --accent2:#a9d1ff;
+      --ok:#b8f2c9;
+      --bad:#f2b8b8;
+      --shadow: 0 14px 44px rgba(0,0,0,.35);
+      --radius: 18px;
+    }
+    *{box-sizing:border-box; margin:0; padding:0;}
+    body{
+      font-family: system-ui, -apple-system, Segoe UI, Roboto, Arial, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      min-height: 100vh;
+      padding: 24px;
+      background-image:
+        radial-gradient(circle at 20% 30%, rgba(200, 170, 255, 0.10) 0%, transparent 40%),
+        radial-gradient(circle at 80% 70%, rgba(160, 210, 255, 0.10) 0%, transparent 40%);
+    }
+    .wrap{width:min(980px,100%); margin:0 auto;}
+    .topbar{
+      display:flex; flex-wrap:wrap; gap:10px; align-items:center; justify-content:space-between;
+      margin-bottom: 14px;
+    }
+    .title h1{font-size: 22px; margin-bottom: 4px;}
+    .title p{color: var(--muted); font-size: 14px;}
+    .pill{
+      border:1px solid var(--border);
+      background: rgba(20,19,26,.6);
+      padding: 10px 12px;
+      border-radius: 999px;
+      color: var(--muted);
+      font-size: 14px;
+    }
+    .pill b{color: var(--accent2);}
+    .card{
+      background: var(--panel);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      box-shadow: var(--shadow);
+      padding: 18px;
+    }
+    .q{
+      background: var(--panel2);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 16px;
+      margin-bottom: 14px;
+    }
+    .q h3{
+      font-size: 16px;
+      margin-bottom: 10px;
+      line-height:1.35;
+    }
+    .opts{display:grid; gap:10px; margin-top: 10px;}
+    label.opt{
+      display:flex; gap:10px; align-items:flex-start;
+      border:1px solid var(--border);
+      border-radius: 12px;
+      padding: 10px 12px;
+      background: rgba(20,19,26,.55);
+      cursor:pointer;
+      transition: transform .08s ease, border-color .2s ease, background .2s ease;
+      color: var(--text);
+    }
+    label.opt:hover{
+      border-color: rgba(203,185,255,.55);
+      background: rgba(28,27,36,.85);
+      transform: translateY(-1px);
+    }
+    input[type="radio"]{
+      margin-top: 2px;
+      accent-color: #cbb9ff;
+    }
+    .hintBox{
+      display:none;
+      margin-top: 10px;
+      padding: 10px 12px;
+      border-radius: 12px;
+      border: 1px dashed rgba(203,185,255,.45);
+      color: var(--muted);
+      background: rgba(20,19,26,.55);
+      line-height:1.4;
+    }
+    .hintBtn{
+      margin-top: 10px;
+      border: 1px solid var(--border);
+      background: rgba(20,19,26,.55);
+      color: var(--muted);
+      padding: 8px 10px;
+      border-radius: 12px;
+      cursor:pointer;
+      font-weight: 600;
+    }
+    .hintBtn:hover{border-color: rgba(203,185,255,.55); color: var(--text);}
+    .actions{
+      display:flex; gap:10px; flex-wrap:wrap; justify-content:space-between; align-items:center;
+      margin-top: 14px;
+    }
+    .btn{
+      border: 1px solid var(--border);
+      background: rgba(20,19,26,.65);
+      color: var(--text);
+      padding: 12px 14px;
+      border-radius: 12px;
+      cursor:pointer;
+      font-weight: 700;
+      transition: transform .08s ease, border-color .2s ease, background .2s ease;
+    }
+    .btn:hover{
+      border-color: rgba(203,185,255,.55);
+      background: rgba(28,27,36,.9);
+      transform: translateY(-1px);
+    }
+    .btn.primary{
+      border-color: rgba(203,185,255,.55);
+      background: rgba(203,185,255,.12);
+    }
+    .status{
+      display:none;
+      padding: 10px 12px;
+      border-radius: 12px;
+      border: 1px solid var(--border);
+      background: rgba(20,19,26,.65);
+      color: var(--muted);
+      margin-top: 12px;
+    }
+    .status.ok{display:block; border-color: rgba(184,242,201,.35); color: var(--ok);}
+    .status.bad{display:block; border-color: rgba(242,184,184,.35); color: var(--bad);}
+    .result{
+      display:none;
+      margin-top: 16px;
+      padding: 16px;
+      border-radius: 14px;
+      border: 1px solid var(--border);
+      background: rgba(20,19,26,.55);
+    }
+    .result h2{font-size: 18px; margin-bottom: 10px;}
+    .meter{
+      height: 12px;
+      border-radius: 999px;
+      overflow:hidden;
+      border: 1px solid var(--border);
+      background: rgba(0,0,0,.25);
+      margin: 10px 0 12px;
+    }
+    .bar{
+      height:100%;
+      width:0%;
+      background: linear-gradient(90deg, rgba(203,185,255,.85), rgba(169,209,255,.85));
+      transition: width .6s ease;
+    }
+    .kv{
+      display:grid;
+      grid-template-columns: 1fr 1fr;
+      gap:10px;
+      margin-top: 10px;
+    }
+    .kv div{
+      border:1px solid var(--border);
+      background: rgba(28,27,36,.6);
+      border-radius: 12px;
+      padding: 10px 12px;
+      color: var(--muted);
+    }
+    .kv b{color: var(--text);}
+    ul{margin-top: 10px; padding-left: 18px; color: var(--muted); line-height:1.6;}
+    .good{color: var(--ok)!important;}
+    .badc{color: var(--bad)!important;}
+    .footerRow{display:flex; gap:10px; flex-wrap:wrap; margin-top:12px;}
+    a.link{color: var(--accent2); text-decoration:none; font-weight:700;}
+    a.link:hover{text-decoration:underline;}
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <div class="topbar">
+      <div class="title">
+        <h1>Тест 1 (лёгкий): химические реакции</h1>
+        <p>20 вопросов. После завершения появятся баллы и оценка.</p>
+      </div>
+      <div class="pill">Ученик: <b id="userName">—</b></div>
+    </div>
+
+    <div class="card">
+      <form id="quizForm">
+        <!-- Вопросы -->
+        <div class="q">
+          <h3>1) 2HgO → 2Hg + O₂↑. Тип реакции?</h3>
+          <div class="opts">
+            <label class="opt"><input type="radio" name="q1" value="A"> A) соединения</label>
+            <label class="opt"><input type="radio" name="q1" value="B"> B) разложения</label>
+            <label class="opt"><input type="radio" name="q1" value="C"> C) замещения</label>
+            <label class="opt"><input type="radio" name="q1" value="D"> D) обмена</label>
+          </div>
+          <div class="hintBox">Подсказка: из одного вещества получается несколько.</div>
+          <button type="button" class="hintBtn">Показать подсказку</button>
+        </div>
+
+        <div class="q">
+          <h3>2) Реакция соединения это...</h3>
+          <div class="opts">
+            <label class="opt"><input type="radio" name="q2" value="A"> A) из одного сложного образуется несколько веществ</label>
+            <label class="opt"><input type="radio" name="q2" value="B"> B) из двух или более веществ образуется одно новое</label>
+            <label class="opt"><input type="radio" name="q2" value="C"> C) два сложных вещества обмениваются частями</label>
+            <label class="opt"><input type="radio" name="q2" value="D"> D) атомы простого вещества замещают атомы в сложном</label>
+          </div>
+          <div class="hintBox">Подсказка: “много → одно”.</div>
+          <button type="button" class="hintBtn">Показать подсказку</button>
+        </div>
+
+        <div class="q">
+          <h3>3) Реакция обмена это...</h3>
+          <div class="opts">
+            <label class="opt"><input type="radio" name="q3" value="A"> A) два сложных вещества обмениваются составными частями</label>
+            <label class="opt"><input type="radio" name="q3" value="B"> B) из одного вещества образуется несколько</label>
+            <label class="opt"><input type="radio" name="q3" value="C"> C) из простых веществ образуется сложное</label>
+            <label class="opt"><input type="radio" name="q3" value="D"> D) простое вещество вытесняет элемент из соединения</label>
+          </div>
+          <div class="hintBox">Подсказка: “поменялись местами” в двух соединениях.</div>
+          <button type="button" class="hintBtn">Показать подсказку</button>
+        </div>
+
+        <div class="q">
+          <h3>4) Верно ли: реакциям разложения подвергаются только сложные вещества?</h3>
+          <div class="opts">
+            <label class="opt"><input type="radio" name="q4" value="A"> A) верно</label>
+            <label class="opt"><input type="radio" name="q4" value="B"> B) неверно</label>
+            <label class="opt"><input type="radio" name="q4" value="C"> C) верно только для простых веществ</label>
+            <label class="opt"><input type="radio" name="q4" value="D"> D) зависит от температуры</label>
+          </div>
+          <div class="hintBox">Подсказка: разложение начинается с одного сложного.</div>
+          <button type="button" class="hintBtn">Показать подсказку</button>
+        </div>
+
+        <div class="q">
+          <h3>5) Выбери реакцию замещения:</h3>
+          <div class="opts">
+            <label class="opt"><input type="radio" name="q5" value="A"> A) NaCl + AgF → NaF + AgCl↓</label>
+            <label class="opt"><input type="radio" name="q5" value="B"> B) Mg + H₂SO₄ → MgSO₄ + H₂↑</label>
+            <label class="opt"><input type="radio" name="q5" value="C"> C) BaCO₃ → BaO + CO₂↑</label>
+            <label class="opt"><input type="radio" name="q5" value="D"> D) 2NO + O₂ → 2NO₂</label>
+          </div>
+          <div class="hintBox">Подсказка: металл вытесняет водород из кислоты.</div>
+          <button type="button" class="hintBtn">Показать подсказку</button>
+        </div>
+
+        <div class="q">
+          <h3>6) Что отличает ОВР от реакций без изменения степеней окисления?</h3>
+          <div class="opts">
+            <label class="opt"><input type="radio" name="q6" value="A"> A) изменение агрегатного состояния</label>
+            <label class="opt"><input type="radio" name="q6" value="B"> B) переход электронов и изменение степеней окисления</label>
+            <label class="opt"><input type="radio" name="q6" value="C"> C) наличие катализатора</label>
+            <label class="opt"><input type="radio" name="q6" value="D"> D) только образование осадка</label>
+          </div>
+          <div class="hintBox">Подсказка: ключевое слово “электроны”.</div>
+          <button type="button" class="hintBtn">Показать подсказку</button>
+        </div>
+
+        <div class="q">
+          <h3>7) Кто отдаёт электроны, а кто принимает?</h3>
+          <div class="opts">
+            <label class="opt"><input type="radio" name="q7" value="A"> A) окислитель отдаёт, восстановитель принимает</label>
+            <label class="opt"><input type="radio" name="q7" value="B"> B) восстановитель отдаёт, окислитель принимает</label>
+            <label class="opt"><input type="radio" name="q7" value="C"> C) оба принимают</label>
+            <label class="opt"><input type="radio" name="q7" value="D"> D) оба отдают</label>
+          </div>
+          <div class="hintBox">Подсказка: восстановитель “делится” электронами.</div>
+          <button type="button" class="hintBtn">Показать подсказку</button>
+        </div>
+
+        <div class="q">
+          <h3>8) Зачем нужен электронный баланс в ОВР?</h3>
+          <div class="opts">
+            <label class="opt"><input type="radio" name="q8" value="A"> A) чтобы найти агрегатные состояния</label>
+            <label class="opt"><input type="radio" name="q8" value="B"> B) чтобы расставить коэффициенты по равенству отданных и принятых e⁻</label>
+            <label class="opt"><input type="radio" name="q8" value="C"> C) чтобы определить растворимость</label>
+            <label class="opt"><input type="radio" name="q8" value="D"> D) чтобы измерить скорость</label>
+          </div>
+          <div class="hintBox">Подсказка: “сколько отдали = сколько приняли”.</div>
+          <button type="button" class="hintBtn">Показать подсказку</button>
+        </div>
+
+        <div class="q">
+          <h3>9) Верно ли: почти все реакции с участием простых веществ сопровождаются изменением степеней окисления?</h3>
+          <div class="opts">
+            <label class="opt"><input type="radio" name="q9" value="A"> A) верно</label>
+            <label class="opt"><input type="radio" name="q9" value="B"> B) неверно</label>
+            <label class="opt"><input type="radio" name="q9" value="C"> C) верно только для реакций обмена</label>
+            <label class="opt"><input type="radio" name="q9" value="D"> D) верно только для эндотермических</label>
+          </div>
+          <div class="hintBox">Подсказка: простые вещества часто меняют СО.</div>
+          <button type="button" class="hintBtn">Показать подсказку</button>
+        </div>
+
+        <div class="q">
+          <h3>10) Экзотермическая реакция это...</h3>
+          <div class="opts">
+            <label class="opt"><input type="radio" name="q10" value="A"> A) поглощение теплоты, в уравнении “−Q”</label>
+            <label class="opt"><input type="radio" name="q10" value="B"> B) выделение теплоты, в уравнении “+Q”</label>
+            <label class="opt"><input type="radio" name="q10" value="C"> C) отсутствие теплового эффекта</label>
+            <label class="opt"><input type="radio" name="q10" value="D"> D) только реакции в растворах</label>
+          </div>
+          <div class="hintBox">Подсказка: экзо = отдаём энергию наружу.</div>
+          <button type="button" class="hintBtn">Показать подсказку</button>
+        </div>
+
+        <div class="q">
+          <h3>11) Эндотермическая реакция это...</h3>
+          <div class="opts">
+            <label class="opt"><input type="radio" name="q11" value="A"> A) выделение теплоты, “+Q”</label>
+            <label class="opt"><input type="radio" name="q11" value="B"> B) поглощение теплоты, “−Q”</label>
+            <label class="opt"><input type="radio" name="q11" value="C"> C) реакция с катализатором</label>
+            <label class="opt"><input type="radio" name="q11" value="D"> D) реакция с осадком</label>
+          </div>
+          <div class="hintBox">Подсказка: эндо = “берём” энергию извне.</div>
+          <button type="button" class="hintBtn">Показать подсказку</button>
+        </div>
+
+        <div class="q">
+          <h3>12) Выбери необратимую реакцию:</h3>
+          <div class="opts">
+            <label class="opt"><input type="radio" name="q12" value="A"> A) 2SO₂ + O₂ ⇄ 2SO₃ + Q</label>
+            <label class="opt"><input type="radio" name="q12" value="B"> B) HBr + NaOH → NaBr + H₂O</label>
+            <label class="opt"><input type="radio" name="q12" value="C"> C) CO + Cl₂ ⇄ COCl₂ + Q</label>
+            <label class="opt"><input type="radio" name="q12" value="D"> D) H₂ + I₂ ⇄ 2HI</label>
+          </div>
+          <div class="hintBox">Подсказка: образование воды (малодиссоциирующей) даёт необратимость.</div>
+          <button type="button" class="hintBtn">Показать подсказку</button>
+        </div>
+
+        <div class="q">
+          <h3>13) Катализатор это вещество, которое...</h3>
+          <div class="opts">
+            <label class="opt"><input type="radio" name="q13" value="A"> A) входит в состав продуктов</label>
+            <label class="opt"><input type="radio" name="q13" value="B"> B) ускоряет реакцию и не входит в состав продуктов</label>
+            <label class="opt"><input type="radio" name="q13" value="C"> C) всегда замедляет реакцию</label>
+            <label class="opt"><input type="radio" name="q13" value="D"> D) расходуется полностью</label>
+          </div>
+          <div class="hintBox">Подсказка: ускоряет, но “остаётся собой”.</div>
+          <button type="button" class="hintBtn">Показать подсказку</button>
+        </div>
+
+        <div class="q">
+          <h3>14) Cu(тв) + 2H₂SO₄(конц) → CuSO₄ + 2H₂O + SO₂↑. Реакция гомогенная или гетерогенная?</h3>
+          <div class="opts">
+            <label class="opt"><input type="radio" name="q14" value="A"> A) гомогенная (одна фаза)</label>
+            <label class="opt"><input type="radio" name="q14" value="B"> B) гетерогенная (есть граница фаз)</label>
+            <label class="opt"><input type="radio" name="q14" value="C"> C) зависит только от температуры</label>
+            <label class="opt"><input type="radio" name="q14" value="D"> D) определить нельзя</label>
+          </div>
+          <div class="hintBox">Подсказка: твёрдая медь + жидкая кислота.</div>
+          <button type="button" class="hintBtn">Показать подсказку</button>
+        </div>
+
+        <div class="q">
+          <h3>15) Тепловой эффект реакции Q это...</h3>
+          <div class="opts">
+            <label class="opt"><input type="radio" name="q15" value="A"> A) скорость реакции</label>
+            <label class="opt"><input type="radio" name="q15" value="B"> B) количество теплоты, выделившейся/поглотившейся при стехиометрических количествах</label>
+            <label class="opt"><input type="radio" name="q15" value="C"> C) давление в системе</label>
+            <label class="opt"><input type="radio" name="q15" value="D"> D) масса катализатора</label>
+          </div>
+          <div class="hintBox">Подсказка: относится к “правильным” количествам по уравнению.</div>
+          <button type="button" class="hintBtn">Показать подсказку</button>
+        </div>
+
+        <div class="q">
+          <h3>16) Зачем в термохимических уравнениях указывают агрегатные состояния (г), (ж), (тв)?</h3>
+          <div class="opts">
+            <label class="opt"><input type="radio" name="q16" value="A"> A) это не важно</label>
+            <label class="opt"><input type="radio" name="q16" value="B"> B) тепловой эффект зависит от агрегатного состояния (плавление/парообразование)</label>
+            <label class="opt"><input type="radio" name="q16" value="C"> C) для расчёта молярной массы</label>
+            <label class="opt"><input type="radio" name="q16" value="D"> D) чтобы определить катализатор</label>
+          </div>
+          <div class="hintBox">Подсказка: пар и жидкость дают разный Q.</div>
+          <button type="button" class="hintBtn">Показать подсказку</button>
+        </div>
+
+        <div class="q">
+          <h3>17) CaO + H₂O → Ca(OH)₂ + 65 кДж. Сколько теплоты выделится при 0,2 моль CaO?</h3>
+          <div class="opts">
+            <label class="opt"><input type="radio" name="q17" value="A"> A) 6,5 кДж</label>
+            <label class="opt"><input type="radio" name="q17" value="B"> B) 13 кДж</label>
+            <label class="opt"><input type="radio" name="q17" value="C"> C) 32,5 кДж</label>
+            <label class="opt"><input type="radio" name="q17" value="D"> D) 65 кДж</label>
+          </div>
+          <div class="hintBox">Подсказка: 65 кДж на 1 моль → умножь на 0,2.</div>
+          <button type="button" class="hintBtn">Показать подсказку</button>
+        </div>
+
+        <div class="q">
+          <h3>18) Скорость реакции v это...</h3>
+          <div class="opts">
+            <label class="opt"><input type="radio" name="q18" value="A"> A) изменение температуры за время</label>
+            <label class="opt"><input type="radio" name="q18" value="B"> B) изменение концентрации вещества за единицу времени</label>
+            <label class="opt"><input type="radio" name="q18" value="C"> C) отношение массы к объёму</label>
+            <label class="opt"><input type="radio" name="q18" value="D"> D) количество теплоты на моль</label>
+          </div>
+          <div class="hintBox">Подсказка: v = Δc/Δt (по смыслу).</div>
+          <button type="button" class="hintBtn">Показать подсказку</button>
+        </div>
+
+        <div class="q">
+          <h3>19) Энергия активации Ea это...</h3>
+          <div class="opts">
+            <label class="opt"><input type="radio" name="q19" value="A"> A) энергия продуктов</label>
+            <label class="opt"><input type="radio" name="q19" value="B"> B) минимальная энергия для перехода в активное состояние</label>
+            <label class="opt"><input type="radio" name="q19" value="C"> C) теплота испарения</label>
+            <label class="opt"><input type="radio" name="q19" value="D"> D) энергия связи только в продуктах</label>
+          </div>
+          <div class="hintBox">Подсказка: “барьер”, который надо преодолеть.</div>
+          <button type="button" class="hintBtn">Показать подсказку</button>
+        </div>
+
+        <div class="q">
+          <h3>20) N₂ + 3H₂ ⇄ 2NH₃ + Q. Если увеличить давление, равновесие сместится...</h3>
+          <div class="opts">
+            <label class="opt"><input type="radio" name="q20" value="A"> A) влево</label>
+            <label class="opt"><input type="radio" name="q20" value="B"> B) вправо</label>
+            <label class="opt"><input type="radio" name="q20" value="C"> C) не изменится</label>
+            <label class="opt"><input type="radio" name="q20" value="D"> D) реакция остановится</label>
+          </div>
+          <div class="hintBox">Подсказка: где меньше молей газа, туда и смещение.</div>
+          <button type="button" class="hintBtn">Показать подсказку</button>
+        </div>
+
+        <div class="actions">
+          <a class="link" href="index.html">← к выбору сложности</a>
+          <button type="button" class="btn primary" id="submitBtn">Завершить тест</button>
+        </div>
+
+        <div class="status" id="status"></div>
+
+        <div class="result" id="result">
+          <h2>Результат</h2>
+          <div class="meter"><div class="bar" id="bar"></div></div>
+
+          <div class="kv">
+            <div><b id="pointsLine">Баллы: —</b><br><span>по системе баллов</span></div>
+            <div><b id="gradeLine">Оценка: —</b><br><span>по системе оценки</span></div>
+          </div>
+
+          <ul id="breakdown"></ul>
+
+          <div class="footerRow">
+            <button type="button" class="btn" id="retryBtn">Пройти ещё раз</button>
+          </div>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <script>
+    // --- ответы ---
+    const correctAnswers = {
+      q1:"B", q2:"B", q3:"A", q4:"A", q5:"B",
+      q6:"B", q7:"B", q8:"B", q9:"A", q10:"B",
+      q11:"B", q12:"B", q13:"B", q14:"B", q15:"B",
+      q16:"B", q17:"B", q18:"B", q19:"B", q20:"B"
+    };
+
+    // scoring
+    const POINTS_PER = 0.5;               // points = correct * 0.5
+    const MAX_POINTS = 10.0;              // 20 * 0.5
+    function calcGrade(correct){
+      return Math.min(10, 1 + correct * 0.5);
+    }
+
+    // UI refs
+    const userNameEl = document.getElementById('userName');
+    const submitBtn = document.getElementById('submitBtn');
+    const statusEl = document.getElementById('status');
+    const resultEl = document.getElementById('result');
+    const barEl = document.getElementById('bar');
+    const pointsLine = document.getElementById('pointsLine');
+    const gradeLine = document.getElementById('gradeLine');
+    const breakdownEl = document.getElementById('breakdown');
+    const retryBtn = document.getElementById('retryBtn');
+
+    // set user
+    const user = (localStorage.getItem('chem_user') || '').trim();
+    userNameEl.textContent = user || '—';
+
+    // hint toggles
+    document.querySelectorAll('.hintBtn').forEach(btn=>{
+      btn.addEventListener('click', ()=>{
+        const box = btn.previousElementSibling;
+        if(!box || !box.classList.contains('hintBox')) return;
+        const show = box.style.display !== 'block';
+        box.style.display = show ? 'block' : 'none';
+        btn.textContent = show ? 'Скрыть подсказку' : 'Показать подсказку';
+      });
+    });
+
+    function setStatus(msg, type){
+      statusEl.textContent = msg;
+      statusEl.className = 'status ' + (type || '');
+      statusEl.style.display = 'block';
+      setTimeout(()=>{ statusEl.style.display='none'; }, 3500);
+    }
+
+    function getAnswer(q){
+      const picked = document.querySelector(`input[name="${q}"]:checked`);
+      return picked ? picked.value : null;
+    }
+
+    function countUnanswered(){
+      let u = 0;
+      for(let i=1;i<=20;i++){
+        if(!getAnswer(`q${i}`)) u++;
+      }
+      return u;
+    }
+
+    function calcResult(){
+      let correct = 0;
+      const details = [];
+      for(let i=1;i<=20;i++){
+        const q = `q${i}`;
+        const a = getAnswer(q);
+        const ok = a === correctAnswers[q];
+        if(ok) correct++;
+        details.push({i, ok});
+      }
+
+      const points = +(correct * POINTS_PER).toFixed(1);
+      const grade = +(calcGrade(correct).toFixed(2));
+      const percent = Math.round((points / MAX_POINTS) * 100);
+
+      return {correct, points, grade, percent, details};
+    }
+
+    function showResult(res){
+      resultEl.style.display = 'block';
+      barEl.style.width = `${res.percent}%`;
+
+      pointsLine.textContent = `Баллы: ${res.points.toFixed(1)}/${MAX_POINTS.toFixed(1)}`;
+      gradeLine.textContent = `Оценка: ${res.grade.toFixed(2)}/10.00`;
+
+      breakdownEl.innerHTML = '';
+      res.details.forEach(d=>{
+        const li = document.createElement('li');
+        li.className = d.ok ? 'good' : 'badc';
+        li.textContent = `${d.ok ? '✓' : '✗'} Вопрос ${d.i}`;
+        breakdownEl.appendChild(li);
+      });
+
+      resultEl.scrollIntoView({behavior:'smooth'});
+    }
+
+    submitBtn.addEventListener('click', ()=>{
+      const missing = countUnanswered();
+      if(missing > 0){
+        const ok = confirm(`Не отвечено: ${missing}. Завершить тест всё равно?`);
+        if(!ok) return;
+      }
+      const res = calcResult();
+      showResult(res);
+      setStatus('Результат посчитан.', 'ok');
+    });
+
+    retryBtn.addEventListener('click', ()=>{
+      // сброс выбранных ответов
+      document.querySelectorAll('input[type="radio"]').forEach(r=>r.checked=false);
+      // сброс подсказок
+      document.querySelectorAll('.hintBox').forEach(h=>h.style.display='none');
+      document.querySelectorAll('.hintBtn').forEach(b=>b.textContent='Показать подсказку');
+      // скрыть результат
+      resultEl.style.display='none';
+      barEl.style.width='0%';
+      window.scrollTo({top:0, behavior:'smooth'});
+    });
+  </script>
+</body>
+</html>
